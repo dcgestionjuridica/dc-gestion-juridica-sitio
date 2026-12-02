@@ -296,6 +296,22 @@ footer{margin-top:60px;padding-block:40px 36px}
 .form input:focus,.form select:focus{outline:3px solid rgba(46,107,230,.25);border-color:var(--accent-fill)}
 .form .btn{grid-column:1/-1}
 .form small{grid-column:1/-1;color:var(--muted);font-size:13.5px}
+.form .chk{flex-direction:row;align-items:flex-start;gap:10px;text-transform:none;letter-spacing:0;font-weight:500;font-size:14.5px;color:var(--ink)}
+.form .chk input{width:20px;height:20px;margin-top:2px;flex:none;padding:0;accent-color:var(--accent-fill)}
+.form .chk a,.form .fwa a{color:var(--accent-fill)}.form .fwa{margin-top:-8px}.form .fwa a{font-weight:700}
+.form .trampa{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form input.mal,.form .chk.mal span{border-color:#d4483b;color:inherit}.form .chk.mal span{text-decoration:underline wavy #d4483b 1px;text-underline-offset:4px}
+.form .ferr{color:#c0392b;font-size:14.5px;font-weight:600;background:rgba(212,72,59,.08);border-radius:12px;padding:10px 14px}
+.form button.btn{border:0;cursor:pointer;font:inherit;font-weight:700;justify-content:center}.form button.btn[disabled]{opacity:.65;cursor:wait}
+.form.listo{display:block;text-align:center;padding:44px 32px}.form.listo .ok-ico{font-size:46px;line-height:1}.form.listo h3{margin-top:14px}
+.form.listo p{color:var(--muted);font-size:16px;margin:12px auto 0;max-width:430px}.form.listo p b{color:var(--ink)}.form.listo .sub{font-size:15px;margin-top:14px}.form.listo .btn{margin-top:22px;display:inline-flex}
+.doc-vista{position:fixed;inset:0;z-index:200;background:rgba(8,14,30,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.doc-caja{background:var(--surface);color:var(--ink);border-radius:22px;box-shadow:var(--shadow);width:min(760px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+.doc-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}.doc-cab h3{font-size:18px;margin:0}
+.doc-cab button{border:0;background:var(--bg2);color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px;flex:none}
+.doc-cuerpo{padding:18px 22px;overflow:auto;font-size:15px;line-height:1.55}.doc-cuerpo h4{margin:16px 0 4px;font-size:15px}.doc-cuerpo p{margin:0 0 10px}.doc-cuerpo ul{margin:0 0 10px;padding-left:20px}
+.doc-cuerpo .resumen{background:var(--bg2);border-radius:14px;padding:14px 16px;margin-bottom:16px}.doc-cuerpo .resumen h4{margin-top:0}
+.doc-pie{padding:14px 22px;border-top:1px solid var(--line);text-align:right}.doc-pie .btn{border:0;cursor:pointer;font:inherit;font-weight:700}
 .legal{margin-top:84px;border-top:1px solid var(--line);padding-top:48px}
 .legal-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
 .legal-g details{border:1px solid var(--line);border-radius:20px;padding:20px 22px;background:var(--surface)}
@@ -542,16 +558,29 @@ footer .copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px;
         <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg><span><b>Correo</b>contacto@dcgestionjuridica.com</span></div>
         <div><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Santa Marta, Colombia</b>Atendemos a despachos de todo el país.</span></div>
       </div></div>
-    <form class="form rv" id="forma" onsubmit="return false">
-      <h3>Pida su prueba de 15 días</h3>
-      <label>Su nombre<input id="fn" autocomplete="name" placeholder="Ej.: Laura Gómez"></label>
-      <label>Su despacho<input id="fd" autocomplete="organization" placeholder="Ej.: Gómez y Asociados"></label>
-      <label>Ciudad<input id="fc" placeholder="Ej.: Barranquilla"></label>
-      <label>¿Cuántas personas son?<select id="fp"><option>Solo yo</option><option>2 a 5</option><option>6 a 15</option><option>Más de 15</option></select></label>
-      <label class="full">¿Qué le gustaría resolver primero?<select id="fq"><option>Vigilar mis procesos</option><option>Controlar términos</option><option>Cobrar honorarios</option><option>Llevar insolvencias</option><option>Todo lo anterior</option></select></label>
-      <a class="btn btn-azul" id="fwa" href="https://wa.me/573127837570" target="_blank" rel="noopener">Enviar por WhatsApp</a>
-      <small>Se abre WhatsApp con su mensaje ya escrito; usted solo lo envía. No guardamos lo que escriba aquí.</small>
+    <form class="form rv" id="forma" novalidate>
+      <h3>Pruébela 15 días gratis, ahora mismo</h3>
+      <label>Su nombre<input id="fn" name="nombre" autocomplete="name" placeholder="Ej.: Laura Gómez" maxlength="150" required></label>
+      <label>Su despacho<input id="fd" name="despacho" autocomplete="organization" placeholder="Ej.: Gómez y Asociados" maxlength="150" required></label>
+      <label>Correo<input id="fe" name="correo" type="email" autocomplete="email" placeholder="Ej.: laura@correo.com" maxlength="200" required></label>
+      <label>Celular<input id="ft" name="celular" type="tel" autocomplete="tel" placeholder="Ej.: 300 123 4567" maxlength="30" required></label>
+      <label>Ciudad<input id="fc" name="ciudad" autocomplete="address-level2" placeholder="Ej.: Barranquilla" maxlength="80" required></label>
+      <label>¿Cuántas personas son?<select id="fp" name="personas"><option>Solo yo</option><option>2 a 5</option><option>6 a 15</option><option>Más de 15</option></select></label>
+      <label class="trampa" aria-hidden="true">Sitio web<input id="fs" name="sitio" tabindex="-1" autocomplete="off"></label>
+      <label class="chk full"><input type="checkbox" id="fa"><span>Acepto los <a href="#" data-doc="terminos">Términos de la prueba</a> y la <a href="#" data-doc="politica">Política de privacidad</a>.</span></label>
+      <div class="ferr full" id="ferr" role="alert" hidden></div>
+      <button type="submit" class="btn btn-azul" id="fb">Crear mi prueba gratis</button>
+      <small>Sin tarjeta y sin compromiso. En un minuto le llega al correo el enlace para crear su contraseña y entrar. Al terminar los 15 días usted decide si compra un plan; si no, la cuenta se pausa sola.</small>
+      <small class="fwa">¿Prefiere hablar primero? <a href="https://wa.me/573127837570" target="_blank" rel="noopener">Escríbanos por WhatsApp</a>.</small>
     </form>
+    <div class="form rv listo" id="flisto" hidden>
+      <div class="ok-ico">✅</div>
+      <h3 id="flt">¡Listo! Su prueba ya está creada.</h3>
+      <p id="flc">Le enviamos el enlace para crear su contraseña. Revise también la carpeta de correo no deseado.</p>
+      <p class="sub">Tiene 15 días con todo incluido: vigilancia de procesos, términos, insolvencia, cartera y Doc Dai. Si necesita ayuda para cargar sus procesos, escríbanos por WhatsApp al 312 783 7570.</p>
+      <a class="btn btn-azul" id="fapp" href="https://app.dcgestionjuridica.com/" target="_blank" rel="noopener">Abrir la aplicación</a>
+    </div>
+    <div class="doc-vista" id="docv" hidden role="dialog" aria-modal="true" aria-labelledby="doct"><div class="doc-caja"><div class="doc-cab"><h3 id="doct">Documento</h3><button type="button" id="docx" aria-label="Cerrar">✕</button></div><div class="doc-cuerpo" id="docc"></div><div class="doc-pie"><button type="button" class="btn btn-azul" id="docok">Entendido</button></div></div></div>
   </div>
 </section>
 
@@ -648,12 +677,45 @@ footer .copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px;
   var cv=document.querySelectorAll('video[data-c]'),ic=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.play().catch(function(){});else e.target.pause()})},{threshold:.4});
   cv.forEach(function(v){v.src=CV[v.getAttribute('data-c')];ic.observe(v)});
 
-  /* ---- formulario a WhatsApp y apertura de legal ---- */
-  var fw=document.getElementById('fwa');
-  function armaWa(){var g=function(i){return document.getElementById(i).value.trim()};
-    var t='Hola, quiero probar DC Gestión Jurídica. Soy '+(g('fn')||'[nombre]')+', del despacho '+(g('fd')||'[despacho]')+' en '+(g('fc')||'[ciudad]')+'. Somos: '+g('fp')+'. Quiero resolver primero: '+g('fq')+'.';
-    fw.href='https://wa.me/573127837570?text='+encodeURIComponent(t)}
-  ['fn','fd','fc','fp','fq'].forEach(function(i){document.getElementById(i).addEventListener('input',armaWa);document.getElementById(i).addEventListener('change',armaWa)});armaWa();
+  /* ---- prueba gratis de 15 días (crea la cuenta y envía el acceso al correo) ---- */
+  var PG='https://okvxxppudwbcldxpxyfw.supabase.co/functions/v1/prueba-gratis',$f=function(i){return document.getElementById(i)};
+  var fo=$f('forma'),CAMPOS={nombre:'fn',despacho:'fd',correo:'fe',celular:'ft',ciudad:'fc'},docs=null;
+  var escH=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  function llamaPG(b){return fetch(PG,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||j.error){var e=new Error(j.error||'No se pudo completar. Intente de nuevo.');e.faltan=j.faltan;throw e}return j})})}
+  function equipoPG(){var u=navigator.userAgent||'',n=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Chrome\//.test(u)?'Chrome':/Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Navegador',o=/Windows/.test(u)?'Windows':/Android/.test(u)?'Android':/iPhone|iPad/.test(u)?'iPhone o iPad':/Mac OS/.test(u)?'Mac':/Linux/.test(u)?'Linux':'otro sistema';return n+' en '+o}
+  function errorPG(m,faltan){var e=$f('ferr');e.textContent=m;e.hidden=!m;
+    Object.keys(CAMPOS).forEach(function(k){$f(CAMPOS[k]).classList.toggle('mal',!!(faltan&&faltan.indexOf(k)>-1))});
+    $f('fa').parentNode.classList.toggle('mal',!!(faltan&&faltan.indexOf('acepto')>-1));
+    if(faltan&&faltan.length){var p=CAMPOS[faltan[0]];if(p)$f(p).focus()}}
+  Object.keys(CAMPOS).forEach(function(k){$f(CAMPOS[k]).addEventListener('input',function(){this.classList.remove('mal')})});
+  $f('fa').addEventListener('change',function(){this.parentNode.classList.remove('mal')});
+  fo.addEventListener('submit',function(e){e.preventDefault();
+    var v=function(i){return $f(i).value.trim()},d={operacion:'crear',nombre:v('fn'),despacho:v('fd'),correo:v('fe'),celular:v('ft'),ciudad:v('fc'),personas:$f('fp').value,sitio:v('fs'),acepto:$f('fa').checked,equipo:equipoPG()};
+    var f=[];if(d.nombre.length<3)f.push('nombre');if(d.despacho.length<3)f.push('despacho');if(!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(d.correo))f.push('correo');if(d.celular.replace(/\D/g,'').length<7)f.push('celular');if(d.ciudad.length<3)f.push('ciudad');
+    if(f.length)return errorPG(f.length===1&&f[0]==='correo'?'Revise el correo: parece que le falta algo.':'Complete los campos marcados.',f);
+    if(!d.acepto)return errorPG('Para crear la prueba debe aceptar los Términos y la Política de privacidad.',['acepto']);
+    errorPG('');var b=$f('fb');b.disabled=true;b.textContent='Creando su prueba…';
+    llamaPG(d).then(function(r){
+      $f('flt').textContent='¡Listo, '+(r.nombre||d.nombre.split(' ')[0])+'! Su prueba ya está creada.';
+      $f('flc').innerHTML=r.enviado===false?'Su prueba quedó creada, pero el correo con el enlace se demoró. Escríbanos por WhatsApp al 312 783 7570 y se lo enviamos de inmediato.':'Le enviamos a <b>'+escH(r.correo||d.correo)+'</b> el enlace para crear su contraseña. Revise también la carpeta de correo no deseado.';
+      if(r.app)$f('fapp').href=r.app;
+      fo.hidden=true;var l=$f('flisto');l.hidden=false;l.classList.add('in');l.scrollIntoView({behavior:'smooth',block:'center'});
+      try{window.gtag&&window.gtag('event','prueba_gratis')}catch(_){}
+    }).catch(function(x){errorPG(x.message,x.faltan)}).then(function(){b.disabled=false;b.textContent='Crear mi prueba gratis'})});
+  /* Términos de la prueba y Política: se leen aquí mismo, en su versión vigente. */
+  var RESUMEN='<div class="resumen"><h4>Condiciones de la prueba gratis</h4><ul><li>Dura 15 días desde que se crea y no pide tarjeta ni ningún pago.</li><li>Incluye todos los módulos, para hasta 3 usuarios y 50 procesos.</li><li>Hay una sola prueba por correo y por despacho.</li><li>Al terminar, usted decide si compra un plan. Si no compra, la cuenta se pausa sola y nada se cobra.</li></ul></div>';
+  function bloqueH(b){if(b.e==='t')return '';if(b.e==='h')return '<h4>'+escH(b.x)+'</h4>';if(b.e==='l')return '<ul><li>'+escH(b.x)+'</li></ul>';return '<p>'+escH(b.x).replace(/\n/g,'<br>')+'</p>'}
+  function verDoc(k){var v=$f('docv'),c=$f('docc');v.hidden=false;document.body.style.overflow='hidden';
+    $f('doct').textContent=k==='terminos'?'Términos de la prueba':'Política de privacidad';c.innerHTML=(k==='terminos'?RESUMEN:'')+'<p style="color:var(--muted)">Cargando…</p>';c.scrollTop=0;
+    (docs?Promise.resolve(docs):llamaPG({operacion:'documentos'}).then(function(r){docs=r.documentos||[];return docs})).then(function(ds){
+      var d=ds.filter(function(x){return x.documento===k})[0];if(!d)throw new Error('');
+      c.innerHTML=(k==='terminos'?RESUMEN:'')+'<h4 style="margin-top:0">'+escH(d.titulo)+' (versión '+escH(d.version)+')</h4>'+(d.bloques||[]).map(bloqueH).join('')}).catch(function(){
+      c.innerHTML=(k==='terminos'?RESUMEN:'')+'<p>No se pudo cargar el documento completo. Puede leer el resumen en <a href="#legal">Información legal</a>, al final de esta página.</p>'})}
+  function cierraDoc(){$f('docv').hidden=true;document.body.style.overflow=''}
+  document.querySelectorAll('[data-doc]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();verDoc(a.getAttribute('data-doc'))})});
+  $f('docx').onclick=cierraDoc;$f('docok').onclick=cierraDoc;$f('docv').addEventListener('click',function(e){if(e.target===this)cierraDoc()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$f('docv').hidden)cierraDoc()});
+  /* ---- apertura de legal ---- */
   function abre(id){var d=document.getElementById(id);if(d&&d.tagName==='DETAILS')d.open=true}
   document.querySelectorAll('[data-abre]').forEach(function(a){a.addEventListener('click',function(){abre(a.getAttribute('href').slice(1))})});
   /* ---- entrar en pantalla ---- */
