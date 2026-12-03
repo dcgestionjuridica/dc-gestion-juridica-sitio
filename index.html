@@ -382,7 +382,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px;
 <header class="nav">
   <div class="wrap">
     <a class="marca" href="#inicio"><img src="assets/af40411879.png" alt=""><b>DC Gestión Jurídica</b></a>
-    <nav class="enlaces" aria-label="Secciones"><a href="#accion">Cómo funciona</a><a href="#modulos">Módulos</a><a href="#celular">Celular</a><details class="sol"><summary>Soluciones</summary><div class="sol-menu"><div class="sol-tit">Módulos</div><a href="/vigilancia-de-procesos.html"><b>Vigilancia de procesos</b><span>Rama Judicial, SAMAI y Publicaciones Procesales</span></a><a href="/cartera-y-cobro-de-honorarios.html"><b>Cartera y cobro de honorarios</b><span>Cuotas, pagos parciales y comprobantes</span></a><a href="/insolvencia.html"><b>Insolvencia de persona natural</b><span>Acreedores, umbral y solicitud en Word</span></a><div class="sol-tit">Guías para abogados</div><a href="/como-contar-terminos-judiciales.html"><b>Cómo contar términos judiciales</b><span>Días hábiles, festivos y vacancia</span></a><a href="/insolvencia-persona-natural-ley-2445.html"><b>Insolvencia con la Ley 2445</b><span>Quién puede pedirla, solicitud y plazos</span></a></div></details><a href="#planes">Planes</a><a href="#prueba">Contacto</a></nav>
+    <nav class="enlaces" aria-label="Secciones"><a href="#accion">Cómo funciona</a><a href="#modulos">Módulos</a><a href="#celular">Celular</a><details class="sol"><summary>Soluciones</summary><div class="sol-menu"><div class="sol-tit">Módulos</div><a href="/vigilancia-de-procesos.html"><b>Vigilancia de procesos</b><span>Rama Judicial, SAMAI y Publicaciones Procesales</span></a><a href="/cartera-y-cobro-de-honorarios.html"><b>Cartera y cobro de honorarios</b><span>Cuotas, pagos parciales y comprobantes</span></a><a href="/insolvencia.html"><b>Insolvencia de persona natural</b><span>Acreedores, umbral y solicitud en Word</span></a><div class="sol-tit">Guías para abogados</div><a href="/como-contar-terminos-judiciales.html"><b>Cómo contar términos judiciales</b><span>Días hábiles, festivos y vacancia</span></a><a href="/insolvencia-persona-natural-ley-2445.html"><b>Insolvencia con la Ley 2445</b><span>Quién puede pedirla, solicitud y plazos</span></a></div></details><a href="#planes">Planes</a><a href="#opiniones" data-op-enlace hidden>Opiniones</a><a href="#prueba">Contacto</a></nav>
     <div class="acc">
       <button class="ico" id="sonido" type="button" aria-label="Sonidos suaves: activados" title="Sonidos suaves"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path id="ondas" d="M15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11"/></svg></button>
       <button class="ico" id="tema" type="button" aria-label="Cambiar entre claro y noche" title="Claro / Noche"><svg viewBox="0 0 24 24"><path id="luna" d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button>
@@ -550,6 +550,75 @@ footer .copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px;
   </div>
 </div>
 
+<style>
+/* 03/12/2026 · Opiniones de quienes usan la app (la sección sale sola con 3 o más opiniones reales publicadas) */
+#opiniones .op-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+#opiniones .op-top h2{margin:10px 0 6px}
+#opiniones .op-top p{color:var(--muted);margin:0}
+#opiniones .op-res{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 22px;display:flex;gap:16px;align-items:center;box-shadow:var(--shadow)}
+#opiniones .op-num{font-family:var(--f-display);font-size:44px;font-weight:800;color:var(--ink);line-height:1}
+#opiniones .op-res small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+#opiniones .op-e{color:var(--gold-fill);font-size:19px;letter-spacing:2px;line-height:1}
+#opiniones .op-e i{font-style:normal;opacity:.25}
+#opiniones .op-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#opiniones .op-c{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+#opiniones .op-c[hidden]{display:none}
+#opiniones .op-c p{font-size:15px;line-height:1.55;color:var(--text);flex:1;margin:0;overflow-wrap:anywhere}
+#opiniones .op-chip{font-size:11.5px;background:var(--chip-blue-bg);color:var(--chip-blue-fg);padding:3px 9px;border-radius:12px;font-weight:600;align-self:flex-start}
+#opiniones .op-who{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+#opiniones .op-av{width:38px;height:38px;border-radius:50%;background:var(--feat-bg);color:var(--gold-fill);font-family:var(--f-display);font-weight:700;font-size:14px;display:grid;place-items:center;flex:none}
+#opiniones .op-who b{font-size:14px;color:var(--ink)}
+#opiniones .op-who span{font-size:12.5px;color:var(--muted);display:block}
+#opiniones .op-ver{font-size:11.5px;color:var(--chip-green-fg);font-weight:600}
+#opiniones .op-nota{margin-top:22px;font-size:13px;color:var(--muted);text-align:center}
+#opiniones .op-mas{display:block;margin:18px auto 0}
+@media(max-width:980px){#opiniones .op-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#opiniones .op-grid{grid-template-columns:1fr}#opiniones .op-res{width:100%;box-sizing:border-box}}
+</style>
+<section class="wrap sec" id="opiniones" hidden aria-labelledby="op-titulo">
+  <div class="op-top"><div><div class="etq">Opiniones verificadas</div><h2 id="op-titulo">Lo que dicen quienes la usan</h2><p>Abogados y despachos que trabajan con DC Gestión Jurídica.</p></div>
+  <div class="op-res"><div class="op-num" id="op-prom">–</div><div><div class="op-e" id="op-est" aria-hidden="true"></div><small id="op-total"></small><small>de usuarios reales de la aplicación</small></div></div></div>
+  <div class="op-grid" id="op-lista"></div>
+  <button class="btn btn-linea op-mas" id="op-mas" type="button" hidden>Ver más opiniones</button>
+  <p class="op-nota">Solo publicamos opiniones de personas que usan la aplicación y que nos dieron su autorización. El promedio incluye todas las valoraciones, también las que no se publican.</p>
+</section>
+<script>
+/* Opiniones: se piden a la función «opiniones» y la sección aparece sola con 3 o más publicadas. */
+(function(){
+  var URL=(window.DC_OPINIONES_URL||'https://okvxxppudwbcldxpxyfw.supabase.co/functions/v1/opiniones'), MIN=3;
+  var MESES=['ene.','feb.','mar.','abr.','may.','jun.','jul.','ago.','sep.','oct.','nov.','dic.'];
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function est(n){n=Math.round(n);var s='';for(var i=1;i<=5;i++)s+=i<=n?'★':'<i>★</i>';return s}
+  function ini(n){return String(n||'').replace(/\./g,' ').trim().split(/\s+/).slice(0,2).map(function(p){return p.charAt(0).toUpperCase()}).join('')}
+  function mes(m){if(!m)return'';var p=m.split('-');return MESES[(+p[1]||1)-1]+' '+p[0]}
+  fetch(URL,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d||!d.opiniones||d.opiniones.length<MIN)return;
+    var sec=document.getElementById('opiniones'),lista=document.getElementById('op-lista'),mas=document.getElementById('op-mas');
+    var prom=Number(d.promedio)||0;
+    document.getElementById('op-prom').textContent=prom.toFixed(1).replace('.',',');
+    document.getElementById('op-est').innerHTML=est(prom);
+    document.getElementById('op-total').textContent='Promedio de '+d.total+' valoraci'+(d.total==1?'ón':'ones');
+    lista.innerHTML=d.opiniones.map(function(o,i){
+      var lugar=[o.tipo,o.ciudad].filter(Boolean).join(' · ');
+      return '<article class="op-c"'+(i>=6?' hidden':'')+'><div class="op-e" role="img" aria-label="'+o.estrellas+' de 5 estrellas">'+est(o.estrellas)+'</div><p>«'+esc(o.texto)+'»</p>'+
+        (o.modulo?'<span class="op-chip">'+esc(o.modulo)+'</span>':'')+
+        '<div class="op-who"><div class="op-av">'+esc(ini(o.nombre))+'</div><div><b>'+esc(o.nombre)+'</b><span>'+esc(lugar)+'</span></div></div>'+
+        '<div class="op-ver">✓ Usuario verificado · '+esc(mes(o.mes))+'</div></article>'}).join('');
+    if(d.opiniones.length>6){mas.hidden=false;mas.onclick=function(){[].forEach.call(lista.querySelectorAll('[hidden]'),function(e){e.hidden=false});mas.hidden=true}}
+    sec.hidden=false;
+    [].forEach.call(document.querySelectorAll('[data-op-enlace]'),function(a){a.hidden=false});
+    /* Datos para Google: calificación de la aplicación (Google decide si muestra las estrellas). */
+    var ld={"@context":"https://schema.org","@type":"SoftwareApplication","name":"DC Gestión Jurídica","url":"https://dcgestionjuridica.com/",
+      "applicationCategory":"BusinessApplication","operatingSystem":"Navegador web (computador y celular)",
+      "offers":{"@type":"Offer","price":"60000","priceCurrency":"COP"},
+      "aggregateRating":{"@type":"AggregateRating","ratingValue":prom.toFixed(1),"ratingCount":d.total,"bestRating":5,"worstRating":1},
+      "review":d.opiniones.slice(0,6).map(function(o){return{"@type":"Review","reviewRating":{"@type":"Rating","ratingValue":o.estrellas,"bestRating":5,"worstRating":1},
+        "author":{"@type":"Person","name":o.nombre},"reviewBody":o.texto,"datePublished":o.mes?o.mes+'-01':undefined}})};
+    var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify(ld);document.head.appendChild(s);
+  }).catch(function(){});
+})();
+</script>
+
 <section class="wrap sec" id="prueba">
   <div class="contacto">
     <div class="rv"><div class="etq">Pruébela sin compromiso</div><h2>Cuéntenos de su despacho y se la mostramos.</h2>
@@ -626,7 +695,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px;
 <footer class="wrap">
   <div><div class="marca-pie"><img src="assets/af40411879.png" alt=""><b style="color:var(--ink);font-family:var(--f-display)">DC Gestión Jurídica</b></div><p style="margin-top:14px;max-width:320px">Software de gestión jurídica hecho en Santa Marta por Carvajal Enterprise.</p></div>
   <div class="col"><h4>Producto</h4><a href="#accion">Cómo funciona</a><a href="#modulos">Módulos</a><a href="#celular">Celular</a><a href="/vigilancia-de-procesos.html">Vigilancia de procesos</a><a href="/cartera-y-cobro-de-honorarios.html">Cartera y honorarios</a><a href="/insolvencia.html">Insolvencia</a></div><div class="col"><h4>Guías</h4><a href="/como-contar-terminos-judiciales.html">Cómo contar términos</a><a href="/insolvencia-persona-natural-ley-2445.html">Insolvencia con la Ley 2445</a></div>
-  <div class="col"><h4>Empresa</h4><a href="#quienes">Quiénes la hacen</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a><a href="#prueba">Contacto</a></div>
+  <div class="col"><h4>Empresa</h4><a href="#quienes">Quiénes la hacen</a><a href="#planes">Planes</a><a href="#opiniones" data-op-enlace hidden>Opiniones</a><a href="#preguntas">Preguntas</a><a href="#prueba">Contacto</a></div>
   <div class="col"><h4>Legal</h4><a href="#privacidad" data-abre>Privacidad</a><a href="#condiciones" data-abre>Condiciones</a><a href="#soporte" data-abre>Soporte</a></div>
   <div class="copy">© 2026 Carvajal Enterprise · Santa Marta, Colombia · Todos los derechos reservados.</div>
 </footer>
