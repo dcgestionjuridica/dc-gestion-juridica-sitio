@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /renovar.html
+Disallow: /paquete.html
 
 Sitemap: https://dcgestionjuridica.com/sitemap.xml
