@@ -363,27 +363,81 @@ footer .copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px;
 @media (prefers-reduced-motion:reduce){#irFlecha,#irFlecha svg{transition:none}}
 </style>
 
-<header class="nav"><div class="wrap">
+<style>/* Prueba gratis corta, precio y confianza (04/12/2026) */
+.hero-g{display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center;max-width:1180px;margin:0 auto}
+.hero-g .hero-txt{text-align:left;max-width:none;margin:0}
+.hero .hero-g h1{font-size:clamp(38px,4.6vw,64px)}
+.hero .hero-g p.sub{margin-left:0}
+.precio-l{display:inline-block;line-height:1.5;margin-top:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:9px 16px;font-size:15px;color:#E9EEF8}
+.precio-l b{color:#F3D58B}
+.confia{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:#BFC9E0}
+.confia span{display:flex;gap:7px;align-items:center}.confia i{color:#5FD38D;font-style:normal;font-weight:800}
+.fcorta{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);display:grid;gap:13px;text-align:left}
+.fcorta h3{font-size:22px;color:var(--ink);line-height:1.2;margin:0}
+.fcorta p.s{font-size:14.5px;color:var(--muted);margin:-4px 0 4px}
+.fcorta label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.fcorta input{font:500 16px var(--f-body);border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:var(--bg);color:var(--ink);text-transform:none;letter-spacing:0}
+.fcorta input:focus{outline:3px solid rgba(46,107,230,.25);border-color:var(--accent-fill)}
+.fcorta .chk{flex-direction:row;align-items:flex-start;gap:9px;text-transform:none;letter-spacing:0;font-weight:500;font-size:13.5px;color:var(--ink)}
+.fcorta .chk input{width:18px;height:18px;margin-top:2px;padding:0;flex:none;accent-color:var(--accent-fill)}
+.fcorta .chk a,.fcorta small a{color:var(--accent-fill)}
+.fcorta .btn{width:100%;justify-content:center;border:0;cursor:pointer;font:700 16px var(--f-body)}
+.fcorta .btn:disabled{opacity:.7;cursor:wait}
+.fcorta small{font-size:13px;color:var(--muted);text-align:center}
+.fcorta .mal{border-color:#d4483b}.fcorta .chk.mal span{text-decoration:underline wavy #d4483b 1px;text-underline-offset:4px}
+.fcorta .ferr{color:#c0392b;font-size:14px;font-weight:600;background:rgba(212,72,59,.08);border-radius:12px;padding:10px 14px}
+.fcorta .trampa{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fcorta.listo{text-align:center;padding:40px 28px;display:block}.fcorta.listo .ok-ico{font-size:44px;line-height:1}.fcorta.listo h3{margin-top:14px}.fcorta.listo p{margin-top:10px;color:var(--muted);font-size:15px}.fcorta.listo .btn{margin-top:18px;display:inline-flex;width:auto;text-decoration:none}
+.caja-prueba{margin:44px 0 8px;background:var(--hero);border-radius:28px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;color:#E9EEF8}
+.caja-prueba h2{color:#fff;margin-top:0!important;font-size:clamp(24px,2.6vw,30px)}
+.caja-prueba p{color:#BFC9E0;margin-top:12px!important;font-size:16.5px}
+.caja-prueba .confia{margin-top:14px}
+.caja-prueba .fcorta{box-shadow:none}.caja-prueba .fcorta p.s{margin:-4px 0 4px!important;color:var(--muted)!important;font-size:14.5px}
+.wa{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:40;background:#25D366;color:#fff;border-radius:999px;padding:13px 20px;font-weight:700;text-decoration:none;font-size:15px;box-shadow:0 14px 30px -8px rgba(37,211,102,.6);display:flex;gap:9px;align-items:center}
+.wa:hover{color:#fff;transform:translateY(-2px)}
+.doc-vista{position:fixed;inset:0;z-index:200;background:rgba(8,14,30,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.doc-caja{background:var(--surface);color:var(--ink);border-radius:22px;box-shadow:var(--shadow);width:min(760px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+.doc-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}.doc-cab h3{font-size:18px;margin:0}
+.doc-cab button{border:0;background:var(--bg2);color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px;flex:none}
+.doc-cuerpo{padding:18px 22px;overflow:auto;font-size:15px;line-height:1.55}.doc-cuerpo h4{margin:16px 0 4px;font-size:15px}.doc-cuerpo p{margin:0 0 10px}.doc-cuerpo ul{margin:0 0 10px;padding-left:20px}
+.doc-cuerpo .resumen{background:var(--bg2);border-radius:14px;padding:14px 16px;margin-bottom:16px}.doc-cuerpo .resumen h4{margin-top:0}
+.doc-pie{padding:14px 22px;border-top:1px solid var(--line);text-align:right}.doc-pie .btn{border:0;cursor:pointer;font:inherit;font-weight:700}
+@media(max-width:1000px){.hero-g{grid-template-columns:1fr;gap:30px}.hero-g .hero-txt{text-align:center}.hero .hero-g p.sub{margin-left:auto}.confia{justify-content:center}.caja-prueba{grid-template-columns:1fr;padding:24px}.caja-prueba>div:first-child{text-align:center}.caja-prueba .confia{justify-content:center}}
+@media(max-width:700px){.wa span{display:none}.wa{padding:14px}.fcorta{padding:22px}}
+</style><header class="nav"><div class="wrap">
 <a class="marca" href="/"><img src="assets/af40411879.png" alt=""><b>DC Gestión Jurídica</b></a>
 <nav class="enlaces" aria-label="Secciones"><a href="/#modulos">Módulos</a><details class="sol"><summary>Soluciones</summary><div class="sol-menu"><div class="sol-tit">Módulos</div><a href="/vigilancia-de-procesos.html" aria-current="page"><b>Vigilancia de procesos</b><span>Rama Judicial, SAMAI y Publicaciones Procesales</span></a><a href="/cartera-y-cobro-de-honorarios.html"><b>Cartera y cobro de honorarios</b><span>Cuotas, pagos parciales y comprobantes</span></a><a href="/insolvencia.html"><b>Insolvencia de persona natural</b><span>Acreedores, umbral y solicitud en Word</span></a><div class="sol-tit">Guías para abogados</div><a href="/como-contar-terminos-judiciales.html"><b>Cómo contar términos judiciales</b><span>Días hábiles, festivos y vacancia</span></a><a href="/insolvencia-persona-natural-ley-2445.html"><b>Insolvencia con la Ley 2445</b><span>Quién puede pedirla, solicitud y plazos</span></a></div></details><a href="/#planes">Planes</a></nav>
-<div class="acc"><a class="btn btn-azul" href="/#prueba">Pruébela gratis</a></div>
+<div class="acc"><a class="btn btn-azul" href="#forma">Pruébela gratis</a></div>
 </div><nav class="sol-movil" aria-label="Soluciones"><a href="/vigilancia-de-procesos.html" aria-current="page">Vigilancia</a><a href="/cartera-y-cobro-de-honorarios.html">Cartera</a><a href="/insolvencia.html">Insolvencia</a><i class="sol-br"></i><span class="sol-sep">Guías</span><a href="/como-contar-terminos-judiciales.html">Términos</a><a href="/insolvencia-persona-natural-ley-2445.html">Ley 2445</a></nav></header>
 <main>
-<section class="hero"><div class="juz" aria-hidden="true"></div><div class="wrap" style="padding-bottom:84px"><div class="hero-txt">
+<section class="hero"><div class="juz" aria-hidden="true"></div><div class="wrap" style="padding-bottom:84px"><div class="hero-g"><div class="hero-txt">
 <span class="pill"><i></i>Rama Judicial, SAMAI y Publicaciones Procesales</span>
 <h1>Sus procesos vigilados,<br><em>sin entrar a la Rama cada día.</em></h1>
 <p class="sub">De lunes a viernes, a las 6 de la tarde, la aplicación revisa sus radicados en las fuentes oficiales. A las 7 le llega un solo correo con lo que cambió, y al entrar ve primero lo urgente.</p>
-<div class="botones"><a class="btn btn-oro" href="/#prueba">Pruébela 15 días gratis</a><a class="btn btn-borde" href="https://wa.me/573127837570">Preguntar por WhatsApp</a></div>
-<p class="nota">Incluida en todos los planes · Funciona en el navegador · Sin tarjeta para empezar</p>
-</div></div></section>
+<div class="precio-l">Desde <b>$60.000 al mes</b> · todos los módulos incluidos</div>
+<div class="confia"><span><i>✓</i>Hecha por abogados en ejercicio</span><span><i>✓</i>Sin tarjeta</span><span><i>✓</i>Ayuda por WhatsApp</span></div>
+</div>
+<form class="fcorta" id="forma" novalidate>
+<h3>Pruébela 15 días gratis, aquí mismo</h3>
+<p class="s">Le llega al correo el acceso en un minuto.</p>
+<label>Su nombre<input id="fn" name="nombre" autocomplete="name" placeholder="Ej.: Laura Gómez" maxlength="150" required></label>
+<label>Correo<input id="fe" name="correo" type="email" autocomplete="email" placeholder="Ej.: laura@correo.com" maxlength="200" required></label>
+<label>Celular<input id="ft" name="celular" type="tel" autocomplete="tel" placeholder="Ej.: 300 123 4567" maxlength="30" required></label>
+<label class="trampa" aria-hidden="true">Sitio web<input id="fs" name="sitio" tabindex="-1" autocomplete="off"></label>
+<label class="chk"><input type="checkbox" id="fa"><span>Acepto los <a href="#" data-doc="terminos">Términos de la prueba</a> y la <a href="#" data-doc="politica">Política de privacidad</a>.</span></label>
+<div class="ferr" id="ferr" role="alert" hidden></div>
+<button type="submit" class="btn btn-oro" id="fb">Crear mi prueba gratis</button>
+<small>Sin tarjeta y sin compromiso. ¿Prefiere hablar primero? <a href="https://wa.me/573127837570" target="_blank" rel="noopener">Escríbanos por WhatsApp</a></small>
+</form>
+<div class="fcorta listo" id="flisto" hidden><div class="ok-ico">✅</div><h3 id="flt">¡Listo! Su prueba ya está creada.</h3><p id="flc">Le enviamos el enlace para crear su contraseña. Revise también la carpeta de correo no deseado.</p><p>Si necesita ayuda para cargar sus procesos, escríbanos por WhatsApp al 312 783 7570.</p><a class="btn btn-azul" id="fapp" href="https://app.dcgestionjuridica.com/" target="_blank" rel="noopener">Abrir la aplicación</a></div></div></div></section>
 <section class="wrap"><div class="ins" style="margin-top:96px"><div class="juz" aria-hidden="true"></div>
 <div><div class="etq">Lo que hace por usted</div><h2>Usted litiga. La app hace la ronda.</h2><p>Revisar radicado por radicado se lleva horas de la semana y basta un descuido para que se pase un auto. Aquí la revisión se hace sola.</p><ul><li>Revisa la Rama Judicial, SAMAI y Publicaciones Procesales con sus radicados.</li><li>Si hubo un auto nuevo, lo ve apenas entra, en la campanita y en el correo de la tarde.</li><li>Con un clic le propone el término y le dice cuándo vence, contado en días hábiles con festivos.</li><li>Los expedientes que usted marca como cerrados dejan de vigilarse solos.</li></ul></div>
 <div class="foto"><video autoplay muted loop playsinline preload="metadata" aria-label="La aplicación avisa de una actuación nueva en un proceso"><source src="assets/ede4fcbefb.webm" type="video/webm"><source src="assets/2cb1524147.mp4" type="video/mp4"></video></div></div></section>
 <section class="wrap sec"><div class="cab c"><div class="etq">Cómo funciona</div><h2>Del radicado al aviso, en cinco pasos.</h2></div><div class="pasos pasos5"><div><div class="n">1</div><h3>Cargue sus radicados</h3><p>Escríbalos o súbalos desde Excel, con el cliente al que pertenecen.</p></div><div><div class="n">2</div><h3>La app revisa a las 6 p. m.</h3><p>De lunes a viernes recorre las fuentes oficiales por usted.</p></div><div><div class="n">3</div><h3>Le llega un solo correo</h3><p>A las 7 p. m., primero sus avisos y después lo que cambió.</p></div><div><div class="n">4</div><h3>Ve lo urgente al entrar</h3><p>Términos de la semana y procesos con movimiento, en Inicio.</p></div><div><div class="n">5</div><h3>Cuente el término con un clic</h3><p>La app propone el término y su vencimiento en días hábiles.</p></div></div></section>
 <section id="preguntas" class="wrap sec"><div class="preg"><div><h2>Preguntas sobre la vigilancia</h2><a class="btn btn-azul" href="https://wa.me/573127837570">Escribir al 312 783 7570</a></div><div><details open><summary>¿Qué fuentes revisa?</summary><p>La Consulta de Procesos de la Rama Judicial, SAMAI y Publicaciones Procesales, con los radicados que usted cargue.</p></details><details><summary>¿A qué hora revisa y cuándo me avisa?</summary><p>Revisa de lunes a viernes a las 6 p. m. A las 7 p. m. le llega un solo correo con sus avisos y lo que cambió, y lo ve también en la campanita de la aplicación.</p></details><details><summary>¿Tengo que instalar algo?</summary><p>La aplicación funciona en el navegador, sin instalar nada. Para Publicaciones Procesales, que no permite consultas desde servidores en la nube, el despacho instala un pequeño programa vigilante en un computador que esté encendido a esa hora; la aplicación le explica cómo.</p></details><details><summary>¿Puedo cargar mis procesos desde Excel?</summary><p>Sí. Sus clientes y radicados se cargan desde una hoja de cálculo, sin volver a escribir todo.</p></details><details><summary>¿Cuántos procesos puedo vigilar?</summary><p>Hasta 50 en el plan Independiente, 300 en Despacho y 1.000 en Firma.</p></details><details><summary>¿Reemplaza la revisión del abogado?</summary><p>No. Es una herramienta de apoyo que avisa lo que encuentra en las fuentes oficiales; la revisión del expediente y los términos siguen siendo responsabilidad del abogado.</p></details><details><summary>¿Cuánto cuesta?</summary><p>Viene incluida en todos los planes de DC Gestión Jurídica, desde $60.000 al mes con la oferta de lanzamiento. Puede probarla 15 días gratis, sin tarjeta.</p></details></div></div></section>
 <section class="wrap sec"><div class="cierre"><div class="juz" aria-hidden="true"></div><h2>Recupere sus tardes.</h2><p>Deje la ronda de procesos en manos de la aplicación y dedique ese tiempo a sus clientes.</p>
-<div class="botones"><a class="btn btn-oro" href="/#prueba">Quiero probarla</a><a class="btn btn-borde" href="/">Ver toda la aplicación</a></div></div></section>
-</main>
+<div class="botones"><a class="btn btn-oro" href="#forma">Quiero probarla</a><a class="btn btn-borde" href="/">Ver toda la aplicación</a></div></div></section>
+</main><a class="wa" href="https://wa.me/573127837570" aria-label="Escribir por WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.2 14.2c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg><span>WhatsApp</span></a>
 <footer class="wrap">
 <div><div class="marca-pie"><img src="assets/af40411879.png" alt=""><b style="color:var(--ink);font-family:var(--f-display)">DC Gestión Jurídica</b></div><p style="margin-top:14px;max-width:320px">Software de gestión jurídica hecho en Santa Marta por Carvajal Enterprise.</p></div>
 <div class="col"><h4>Producto</h4><a href="/#modulos">Módulos</a><a href="/vigilancia-de-procesos.html">Vigilancia de procesos</a><a href="/cartera-y-cobro-de-honorarios.html">Cartera y honorarios</a><a href="/insolvencia.html">Insolvencia</a></div><div class="col"><h4>Guías</h4><a href="/como-contar-terminos-judiciales.html">Cómo contar términos</a><a href="/insolvencia-persona-natural-ley-2445.html">Insolvencia con la Ley 2445</a></div>
@@ -393,4 +447,4 @@ footer .copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px;
 </footer>
 <style>.sol-tit{padding:10px 14px 4px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.sol-tit+a{margin-top:0}.sol-menu .sol-tit:not(:first-child){margin-top:6px;border-top:1px solid var(--line);padding-top:14px}.sol-movil .sol-br{flex-basis:100%;height:0}.sol-movil .sol-sep{align-self:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 2px}.enlaces{align-items:center}.sol{position:relative;border:0!important;padding:0!important;margin:0!important;background:none!important}.sol summary{display:block}.sol summary{list-style:none;cursor:pointer;color:var(--muted);padding:8px 14px;border-radius:999px;font-weight:500;font-size:15px;transition:color .2s,background .2s}.sol summary::-webkit-details-marker{display:none}.sol summary::after{content:"";display:inline-block;width:7px;height:7px;margin-left:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg)}.sol summary:hover,.sol[open] summary{color:var(--ink);background:var(--bg2)}.sol-menu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:340px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:8px;display:flex;flex-direction:column;z-index:60}.sol-menu a{display:block;padding:12px 14px;border-radius:12px;text-decoration:none}.sol-menu a:hover,.sol-menu a[aria-current]{background:var(--bg2)}.sol-menu b{display:block;color:var(--ink);font-size:15px}.sol-menu span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}.sol-movil{display:none}@media(max-width:1000px){.sol-movil{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:0 max(12px,env(safe-area-inset-left,0px)) 10px}.sol-movil::-webkit-scrollbar{display:none}.sol-movil a{flex:none;text-decoration:none;font-size:13px;font-weight:600;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 10px}.sol-movil a[aria-current]{background:var(--accent-fill);color:#fff;border-color:transparent}}</style><script>document.addEventListener("click",function(e){document.querySelectorAll("details.sol[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});</script>
 <style>.pasos5{grid-template-columns:repeat(5,1fr)}@media(max-width:1000px){.pasos5{grid-template-columns:1fr 1fr}}@media(max-width:620px){.pasos5{grid-template-columns:1fr}}.ins .foto video{width:100%;display:block}</style>
-<script defer src="/assets/gads.js"></script><!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aaf91737232c4568b7e719c048d0d002"}'></script><!-- End Cloudflare Web Analytics --><script defer src="/assets/medir.js"></script>
+<script defer src="/assets/gads.js"></script><!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aaf91737232c4568b7e719c048d0d002"}'></script><!-- End Cloudflare Web Analytics --><script defer src="/assets/prueba.js"></script><script defer src="/assets/medir.js"></script>
