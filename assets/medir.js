@@ -38,6 +38,9 @@
         :/(^|\.)(yahoo|duckduckgo|ecosia)\./.test(r)?'Otro buscador'
         :/chatgpt|openai|perplexity|gemini|copilot|claude/.test(r+src)?'Inteligencia artificial'
         :src?src.slice(0,30):r?r.slice(0,30):'Directo';
+      // El navegador interno de TikTok (y a veces el de Instagram o Facebook) no entrega de dónde viene la persona:
+      // en ese caso se reconoce por la «firma» del navegador para no contarla como «Directo».
+      if(origen==='Directo'){var ua=navigator.userAgent||'';origen=/musical_ly|BytedanceWebview|TikTok|trill_/i.test(ua)?'TikTok':/Instagram/.test(ua)?'Instagram':/FBAN|FBAV|FB_IAB/.test(ua)?'Facebook':'Directo'}
       p(ss,'dcm-o',origen);
     }
 
@@ -63,7 +66,7 @@
     // equipo, navegador y sistema
     var tab=/iPad|Tablet/.test(u)||(/Android/.test(u)&&!/Mobile/.test(u))||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
     var equipo=tab?'tableta':/Mobi|iPhone|Android/.test(u)?'celular':'computador';
-    var nav=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/SamsungBrowser/.test(u)?'Samsung':/FBAN|FBAV|Instagram/.test(u)?'Facebook o IG':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Otro';
+    var nav=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/SamsungBrowser/.test(u)?'Samsung':/musical_ly|BytedanceWebview|TikTok|trill_/i.test(u)?'TikTok':/FBAN|FBAV|Instagram/.test(u)?'Facebook o IG':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Otro';
     var sis=/Windows/.test(u)?'Windows':/Android/.test(u)?'Android':/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPhone o iPad':/Mac OS/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'Otro';
 
     var ruta=(location.pathname.replace(/\.html$/,'').replace(/\/index$/,'/')||'/').slice(0,80);
